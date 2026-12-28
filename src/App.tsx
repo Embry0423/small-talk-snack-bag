@@ -159,6 +159,16 @@ export function App() {
     [showToast]
   )
 
+  const handleUpdateCard = useCallback(
+    (id: string, patch: { phrase: string; example: string; scenario: string }) => {
+      setCards((prev) =>
+        prev.map((card) => (card.id === id ? { ...card, ...patch } : card))
+      )
+      showToast('已更新卡片内容')
+    },
+    [showToast]
+  )
+
   const handleDeleteCard = useCallback(
     (id: string) => {
       const target = cards.find((c) => c.id === id)
@@ -229,6 +239,7 @@ export function App() {
         <SnackBagList
           cards={cards}
           onToggleMastered={handleToggleMastered}
+          onUpdate={handleUpdateCard}
           onDelete={handleDeleteCard}
         />
       </main>

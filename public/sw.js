@@ -1,4 +1,4 @@
-const CACHE_NAME = 'small-talk-snack-bag-v3';
+const CACHE_NAME = 'small-talk-snack-bag-v4';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png'];
 
 self.addEventListener('install', (event) => {

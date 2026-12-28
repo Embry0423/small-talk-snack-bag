@@ -181,46 +181,134 @@ function extractJsonObject(raw: string): ExtractedSnack {
   }
 }
 
-function demoExtractSnack(rawInput: string): ExtractedSnack {
-  const lower = rawInput.toLowerCase()
+function lookupDemoEntry(text: string): ExtractedSnack | null {
+  const lower = text.toLowerCase()
   for (const [key, entry] of Object.entries(DEMO_DICTIONARY)) {
     if (lower.includes(key)) {
       return { ...entry }
     }
   }
+  return null
+}
 
-  // Extract English phrase run from mixed Chinese/English text
-  const englishRuns = rawInput.match(/[A-Za-z][A-Za-z0-9'’-]*(?:\s+[A-Za-z0-9'’-]+){0,6}/g)
-  const bestEnglish = englishRuns
-    ?.map((s) => s.trim())
-    .sort((a, b) => b.length - a.length)[0]
+function buildFallbackExample(phrase: string): string {
+  const clean = phrase.trim()
+  const wordCount = clean.split(/\s+/).length
+  if (wordCount >= 6) {
+    return /[.!?]$/.test(clean) ? clean : `${clean}.`
+  }
+  return `Honestly, "${clean}" came up in my chat today and sounded so natural.`
+}
 
-  // Extract Chinese description snippet for scenario
-  const chineseClean = rawInput
-    .replace(/[A-Za-z0-9'’-]+/g, ' ')
-    .replace(/刚听到|刚刚听到|看到|学到|形容|意思是|用来|表示|可以说|就是|一个|表达|短语|。|，|,|\./g, '')
-    .replace(/\s+/g, '')
+function splitStructuredSegments(rawInput: string): string[] | null {
+  const lineParts = rawInput
+    .split(/\r?\n/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+  if (lineParts.length >= 2) return lineParts
+
+  if (/[|｜]/.test(rawInput)) {
+    const pipeParts = rawInput
+      .split(/[|｜]+/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+    if (pipeParts.length >= 2) return pipeParts
+  }
+
+  if (/[／/]/.test(rawInput)) {
+    // Split on / or ／ while preserving numeric ratios like 24/7
+    const slashParts = rawInput
+      .split(/(?:／|(?<!\d)\/(?!\d))/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+    if (slashParts.length >= 2) return slashParts
+  }
+
+  return null
+}
+
+function extractChineseScenario(rawInput: string): string {
+  const chineseChunks = rawInput.match(/[\u4e00-\u9fa5][\u4e00-\u9fa5\u3000-\u303f\uff00-\uffef0-9·]*/g)
+  if (!chineseChunks) return ''
+  const joined = chineseChunks
+    .join('')
+    .replace(/^(?:刚听到|刚刚听到|今天听到|刷到|看到|学到|听到|遇到)/g, '')
+    .replace(/^[，。、：:；;—\-\s]+|[，。、：:；;—\-\s]+$/g, '')
     .trim()
+  return joined.slice(0, 20)
+}
 
-  if (bestEnglish) {
-    const scenario = chineseClean ? chineseClean.slice(0, 15) : '日常聊天随口用到的地道表达'
-    const isSentence = bestEnglish.split(/\s+/).length >= 6
+function demoExtractSnack(rawInput: string): ExtractedSnack {
+  // 1. Delimiter-separated structured input: newline, |, or /
+  const segments = splitStructuredSegments(rawInput)
+  if (segments && segments.length >= 3) {
+    const phrase = segments[0]
+    const example = segments[1]
+    const scenario = segments.slice(2).join(' · ').trim() || '日常口语地道表达'
+    return { phrase, example, scenario }
+  }
+
+  if (segments && segments.length === 2) {
+    const [first, second] = segments
+    const secondHasChinese = /[\u4e00-\u9fa5]/.test(second)
+    const secondEnglishWords = (second.match(/[A-Za-z]+/g) || []).length
+    const matched = lookupDemoEntry(first)
+
+    if (secondHasChinese && secondEnglishWords < 3) {
+      // [phrase, scenario]
+      return {
+        phrase: first,
+        example: matched ? matched.example : buildFallbackExample(first),
+        scenario: second,
+      }
+    }
+    // [phrase, example]
     return {
-      phrase: bestEnglish,
-      example: isSentence
-        ? bestEnglish.endsWith('.') || bestEnglish.endsWith('?') || bestEnglish.endsWith('!')
-          ? bestEnglish
-          : `${bestEnglish}.`
-        : `Honestly, "${bestEnglish}" came up in my chat today and sounded so natural.`,
-      scenario,
+      phrase: first,
+      example: second,
+      scenario: matched ? matched.scenario : '日常口语地道表达',
     }
   }
 
-  // Pure Chinese casual note fallback in Demo mode
-  const shortChinese = rawInput.trim().slice(0, 15)
+  // 2. Single-line mixed Chinese & English input
+  const extractedChinese = extractChineseScenario(rawInput)
+  const matched = lookupDemoEntry(rawInput)
+  if (matched) {
+    return {
+      phrase: matched.phrase,
+      example: matched.example,
+      scenario: extractedChinese || matched.scenario,
+    }
+  }
+
+  const englishRuns = rawInput.match(/[A-Za-z][A-Za-z0-9'’-]*(?:\s+[A-Za-z0-9'’.,!?-]+){0,12}/g)
+  const cleanedRuns = englishRuns?.map((s) => s.trim().replace(/^[,.;:!?-]+|[,;:]+$/g, '')).filter(Boolean) || []
+
+  if (cleanedRuns.length > 0) {
+    const primaryEnglish = cleanedRuns[0]
+    const secondaryEnglish = cleanedRuns.length > 1 ? cleanedRuns.slice(1).join(' ') : ''
+    const isLongSentence = primaryEnglish.split(/\s+/).length >= 6
+
+    return {
+      phrase: primaryEnglish,
+      example: secondaryEnglish
+        ? /[.!?]$/.test(secondaryEnglish)
+          ? secondaryEnglish
+          : `${secondaryEnglish}.`
+        : isLongSentence
+          ? /[.!?]$/.test(primaryEnglish)
+            ? primaryEnglish
+            : `${primaryEnglish}.`
+          : buildFallbackExample(primaryEnglish),
+      scenario: extractedChinese || '日常聊天随口用到的地道表达',
+    }
+  }
+
+  // 3. Pure Chinese casual note fallback in Demo mode
+  const shortChinese = extractedChinese || rawInput.trim().slice(0, 15)
   return {
     phrase: 'count me in',
-    example: "Coffee after the meeting? Definitely—count me in!",
+    example: 'Coffee after the meeting? Definitely—count me in!',
     scenario: shortChinese || '演示模式示例表达（可配 API 解锁自由提炼）',
   }
 }
@@ -235,18 +323,28 @@ export async function extractSnackCard(
   }
 
   if (!config.apiKey.trim()) {
-    await new Promise((r) => setTimeout(r, 480))
+    await new Promise((r) => setTimeout(r, 420))
     return { snack: demoExtractSnack(trimmed), isDemo: true }
   }
 
   const systemPrompt = `You are a minimalist English small-talk coach.
-The user drops a quick casual note (possibly in Chinese, English, or mixed).
-Extract ONE core natural spoken English phrase/expression and return STRICT JSON ONLY (no markdown, no explanation, no grammar lecture):
+Analyze the user's input and return STRICT JSON ONLY (no markdown fences, no extra text, no grammar lecture) with exactly 3 keys:
 {
-  "phrase": "core English phrase or expression",
-  "example": "one ultra-natural, conversational daily small-talk sentence using the phrase",
-  "scenario": "one short Chinese usage scenario description, strictly 15 Chinese characters or fewer"
-}`
+  "phrase": "...",
+  "example": "...",
+  "scenario": "..."
+}
+
+Follow these rules strictly:
+1. When the user only gives a casual/fragmented idea (e.g. "hit the spot 形容好吃"):
+   - "phrase": extract the core spoken English phrase/expression only.
+   - "example": generate 1 ultra-natural, conversational daily small-talk sentence using that phrase.
+   - "scenario": summarize the Chinese usage scenario in 15 Chinese characters or fewer.
+2. When the user already provides complete or partial content (e.g. phrase + English example + Chinese meaning/scenario, separated by newlines, "|", "/", or inline):
+   - Accurately distinguish the 3 fields and faithfully preserve the user's original intent:
+   - "phrase": put ONLY the core phrase/idiom/expression here (NEVER stuff the whole example sentence into "phrase").
+   - "example": if the user already provided an English example sentence, prioritize preserving it (at most very light grammar polish); only generate a new one if none was provided.
+   - "scenario": if the user wrote a Chinese explanation or usage scenario, distill and preserve their original meaning in "scenario" (15 Chinese characters or fewer) — do NOT drop or overwrite it.`
 
   const reply = await callLlmText(
     config,
