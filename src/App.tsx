@@ -271,13 +271,13 @@ export function App() {
           aria-live="polite"
           className="fixed top-[max(14px,env(safe-area-inset-top))] left-1/2 -translate-x-1/2 z-50 w-[calc(100%-32px)] max-w-[396px] pointer-events-none flex justify-center"
         >
-          <div className="pointer-events-auto inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#2C2925]/92 text-[#FAF8F4] text-[13px] shadow-lg backdrop-blur-sm soft-enter">
+          <div className="pointer-events-auto inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#2F2D30]/92 text-white text-[13px] shadow-lg backdrop-blur-sm soft-enter">
             <span>{toast.text}</span>
             {toast.undoCard && (
               <button
                 type="button"
                 onClick={handleUndoDelete}
-                className="font-medium text-[#B8DABF] hover:text-white underline underline-offset-2 shrink-0 cursor-pointer"
+                className="font-medium text-[#F3DCE1] hover:text-white underline underline-offset-2 shrink-0 cursor-pointer"
               >
                 撤销
               </button>

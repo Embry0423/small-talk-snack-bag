@@ -1,20 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #F1EDE5;
-  --bg-app: #FAF8F4;
+  --bg-canvas: #EFEDF0;
+  --bg-app: #F7F6F7;
   --surface: #FFFFFF;
-  --surface-soft: #F3EFE7;
-  --sage: #698D6F;
-  --sage-deep: #4E7054;
-  --sage-soft: #E8F2E9;
-  --sage-tint: #F2F7F2;
-  --ink: #2C2925;
-  --ink-soft: #6C665C;
-  --ink-muted: #9A9387;
-  --line: #EAE4D9;
-  --warm-amber-bg: #FBF4E7;
-  --warm-amber-ink: #7A5C2E;
+  --surface-soft: #F3F1F3;
+  --rose: #D88C9A;
+  --rose-deep: #C77786;
+  --rose-ink: #A35766;
+  --rose-soft: #FDF2F4;
+  --rose-border: #F3DCE1;
+  --ink: #2F2D30;
+  --ink-body: #524E54;
+  --ink-muted: #8E8891;
+  --line: #ECE9EC;
+  --soft-note-bg: #F6F3F5;
+  --soft-note-ink: #6D5B62;
 }
 
 * {
@@ -59,9 +60,9 @@ body,
     margin-bottom: 12px;
     border-radius: 30px;
     box-shadow:
-      0 20px 50px rgba(44, 41, 37, 0.08),
-      0 2px 10px rgba(44, 41, 37, 0.04),
-      0 0 0 1px rgba(234, 228, 217, 0.9);
+      0 20px 50px rgba(47, 45, 48, 0.07),
+      0 2px 10px rgba(47, 45, 48, 0.035),
+      0 0 0 1px rgba(236, 233, 236, 0.95);
     overflow: hidden;
   }
 }
@@ -69,7 +70,7 @@ body,
 .card-surface {
   background-color: var(--surface);
   border: 1px solid var(--line);
-  box-shadow: 0 2px 10px rgba(44, 41, 37, 0.025);
+  box-shadow: 0 2px 10px rgba(47, 45, 48, 0.025);
 }
 
 .drawer-backdrop {

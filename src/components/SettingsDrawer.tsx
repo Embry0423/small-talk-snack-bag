@@ -122,24 +122,24 @@ export function SettingsDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-40 flex items-end justify-center bg-[#2C2925]/30 backdrop-blur-[2px] drawer-backdrop"
+      className="fixed inset-0 z-40 flex items-end justify-center bg-[#2F2D30]/28 backdrop-blur-[2px] drawer-backdrop"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="设置与数据备份"
     >
       <div
-        className="w-full max-w-[430px] max-h-[88dvh] bg-[#FAF8F4] rounded-t-[28px] border-t border-[#EAE4D9] shadow-2xl flex flex-col overflow-hidden drawer-sheet"
+        className="w-full max-w-[430px] max-h-[88dvh] bg-[#F7F6F7] rounded-t-[28px] border-t border-[#ECE9EC] shadow-2xl flex flex-col overflow-hidden drawer-sheet"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-center pt-2.5 pb-1 shrink-0">
-          <div className="w-9 h-1 rounded-full bg-[#DDD6C9]" />
+          <div className="w-9 h-1 rounded-full bg-[#DCD8DD]" />
         </div>
 
-        <div className="px-5 pt-1 pb-3 flex items-center justify-between border-b border-[#EFEAE0] shrink-0">
+        <div className="px-5 pt-1 pb-3 flex items-center justify-between border-b border-[#ECE9EC] shrink-0">
           <div>
-            <h2 className="text-[16.5px] font-semibold text-[#2C2925]">设置与备份</h2>
-            <p className="text-[12px] text-[#7D766A] mt-0.5">
+            <h2 className="text-[16.5px] font-semibold text-[#2F2D30]">设置与备份</h2>
+            <p className="text-[12px] text-[#8E8891] mt-0.5">
               所有记录和密钥均只保存在当前设备浏览器本地
             </p>
           </div>
@@ -148,7 +148,7 @@ export function SettingsDrawer({
             type="button"
             onClick={onClose}
             aria-label="关闭设置"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[#7D766A] hover:bg-[#EFEBE3] cursor-pointer transition"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-[#8E8891] hover:bg-[#ECE9EC] hover:text-[#2F2D30] cursor-pointer transition"
           >
             <X className="w-4 h-4" />
           </button>
@@ -159,15 +159,15 @@ export function SettingsDrawer({
           <div
             className={`rounded-2xl px-3.5 py-3 border flex items-start gap-2.5 text-[12.5px] leading-relaxed ${
               isDemoMode
-                ? 'bg-[#F4F1EA] border-[#E7E0D3] text-[#666056]'
-                : 'bg-[#EBF4EC] border-[#CFE3D2] text-[#3F6345]'
+                ? 'bg-[#F3F1F3] border-[#ECE9EC] text-[#524E54]'
+                : 'bg-[#FDF2F4] border-[#F3DCE1] text-[#A35766]'
             }`}
           >
-            <Sparkles className="w-4 h-4 shrink-0 mt-0.5 text-[#698D6F]" />
+            <Sparkles className="w-4 h-4 shrink-0 mt-0.5 text-[#D88C9A]" />
             <div>
               {isDemoMode ? (
                 <>
-                  <strong className="font-semibold text-[#2C2925]">当前为内置 Demo 演示模式</strong>
+                  <strong className="font-semibold text-[#2F2D30]">当前为内置 Demo 演示模式</strong>
                   <p className="mt-0.5">
                     无需 Key 即可直接体验投喂、2 分钟对话和月历。填入 Gemini 或 OpenAI 兼容 API Key 后立即切换为真实大模型。
                   </p>
@@ -186,8 +186,8 @@ export function SettingsDrawer({
           {/* API Config Form */}
           <div className="card-surface rounded-2xl p-4 space-y-3.5">
             <div className="flex items-center justify-between">
-              <span className="text-[13.5px] font-semibold text-[#2C2925]">模型接口配置</span>
-              <div className="inline-flex rounded-xl bg-[#F2EFE8] p-0.5">
+              <span className="text-[13.5px] font-semibold text-[#2F2D30]">模型接口配置</span>
+              <div className="inline-flex rounded-xl bg-[#F3F1F3] p-0.5">
                 {(['gemini', 'openai'] as ApiProvider[]).map((p) => (
                   <button
                     key={p}
@@ -195,8 +195,8 @@ export function SettingsDrawer({
                     onClick={() => handleSelectProvider(p)}
                     className={`px-2.5 py-1 rounded-lg text-[12px] font-medium transition cursor-pointer ${
                       draft.provider === p
-                        ? 'bg-white text-[#2C2925] shadow-xs'
-                        : 'text-[#7D766A] hover:text-[#2C2925]'
+                        ? 'bg-white text-[#2F2D30] shadow-xs'
+                        : 'text-[#8E8891] hover:text-[#2F2D30]'
                     }`}
                   >
                     {p === 'gemini' ? 'Gemini API' : 'OpenAI 兼容'}
@@ -206,7 +206,7 @@ export function SettingsDrawer({
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="cfg-api-key" className="block text-[12px] font-medium text-[#6C665C]">
+              <label htmlFor="cfg-api-key" className="block text-[12px] font-medium text-[#524E54]">
                 API Key（留空即使用 Demo 模式）
               </label>
               <div className="relative">
@@ -216,13 +216,13 @@ export function SettingsDrawer({
                   value={draft.apiKey}
                   onChange={(e) => setDraft((prev) => ({ ...prev, apiKey: e.target.value }))}
                   placeholder={draft.provider === 'gemini' ? 'AIza...' : 'sk-...'}
-                  className="w-full h-10 rounded-xl bg-[#F7F4EE] pl-3 pr-10 text-[13.5px] font-en text-[#2C2925] placeholder:text-[#ABA498] border border-transparent focus:border-[#BBD2BE] focus:bg-white focus:outline-none transition"
+                  className="w-full h-10 rounded-xl bg-[#F3F1F3] pl-3 pr-10 text-[13.5px] font-en text-[#2F2D30] placeholder:text-[#8E8891] border border-transparent focus:border-[#F3DCE1] focus:bg-white focus:outline-none transition"
                 />
                 <button
                   type="button"
                   onClick={() => setShowKey((v) => !v)}
                   aria-label={showKey ? '隐藏 API Key' : '显示 API Key'}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg flex items-center justify-center text-[#8C8579] hover:text-[#2C2925] cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg flex items-center justify-center text-[#8E8891] hover:text-[#2F2D30] cursor-pointer"
                 >
                   {showKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -230,7 +230,7 @@ export function SettingsDrawer({
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="cfg-base-url" className="block text-[12px] font-medium text-[#6C665C]">
+              <label htmlFor="cfg-base-url" className="block text-[12px] font-medium text-[#524E54]">
                 Base URL
               </label>
               <input
@@ -239,12 +239,12 @@ export function SettingsDrawer({
                 value={draft.baseUrl}
                 onChange={(e) => setDraft((prev) => ({ ...prev, baseUrl: e.target.value }))}
                 placeholder={PROVIDER_DEFAULTS[draft.provider].baseUrl}
-                className="w-full h-10 rounded-xl bg-[#F7F4EE] px-3 text-[13px] font-en text-[#2C2925] placeholder:text-[#ABA498] border border-transparent focus:border-[#BBD2BE] focus:bg-white focus:outline-none transition"
+                className="w-full h-10 rounded-xl bg-[#F3F1F3] px-3 text-[13px] font-en text-[#2F2D30] placeholder:text-[#8E8891] border border-transparent focus:border-[#F3DCE1] focus:bg-white focus:outline-none transition"
               />
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="cfg-model" className="block text-[12px] font-medium text-[#6C665C]">
+              <label htmlFor="cfg-model" className="block text-[12px] font-medium text-[#524E54]">
                 Model 名称
               </label>
               <input
@@ -253,12 +253,12 @@ export function SettingsDrawer({
                 value={draft.model}
                 onChange={(e) => setDraft((prev) => ({ ...prev, model: e.target.value }))}
                 placeholder={PROVIDER_DEFAULTS[draft.provider].model}
-                className="w-full h-10 rounded-xl bg-[#F7F4EE] px-3 text-[13px] font-en text-[#2C2925] placeholder:text-[#ABA498] border border-transparent focus:border-[#BBD2BE] focus:bg-white focus:outline-none transition"
+                className="w-full h-10 rounded-xl bg-[#F3F1F3] px-3 text-[13px] font-en text-[#2F2D30] placeholder:text-[#8E8891] border border-transparent focus:border-[#F3DCE1] focus:bg-white focus:outline-none transition"
               />
             </div>
 
             {testNotice && (
-              <p className="text-[12px] px-3 py-2 rounded-xl bg-[#F4F1EA] text-[#5B564D]">
+              <p className="text-[12px] px-3 py-2 rounded-xl bg-[#F3F1F3] text-[#524E54]">
                 {testNotice}
               </p>
             )}
@@ -269,7 +269,7 @@ export function SettingsDrawer({
                   type="button"
                   disabled={isTesting}
                   onClick={() => void handleTest()}
-                  className="h-10 px-3.5 rounded-xl bg-[#F3EFE7] hover:bg-[#EAE4D9] text-[#5B564D] text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition disabled:opacity-60"
+                  className="h-10 px-3.5 rounded-xl bg-[#F3F1F3] hover:bg-[#EAE7EB] text-[#524E54] text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition disabled:opacity-60"
                 >
                   {isTesting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
                   <span>测试连接</span>
@@ -279,7 +279,7 @@ export function SettingsDrawer({
                 id="btn-save-settings"
                 type="button"
                 onClick={handleSave}
-                className="flex-1 h-10 rounded-xl bg-[#698D6F] hover:bg-[#5A7D60] active:scale-[0.99] text-white text-[13.5px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
+                className="flex-1 h-10 rounded-xl bg-[#D88C9A] hover:bg-[#C77786] active:bg-[#C77786] active:scale-[0.99] text-white text-[13.5px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
               >
                 <Check className="w-4 h-4" />
                 <span>保存配置</span>
@@ -290,8 +290,8 @@ export function SettingsDrawer({
           {/* Local Data Backup */}
           <div className="card-surface rounded-2xl p-4 space-y-3">
             <div>
-              <h3 className="text-[13.5px] font-semibold text-[#2C2925]">数据备份与恢复</h3>
-              <p className="text-[12px] text-[#7D766A] mt-0.5">
+              <h3 className="text-[13.5px] font-semibold text-[#2F2D30]">数据备份与恢复</h3>
+              <p className="text-[12px] text-[#8E8891] mt-0.5">
                 换手机或清理浏览器缓存前，可以一键导出 JSON 备份
               </p>
             </div>
@@ -301,9 +301,9 @@ export function SettingsDrawer({
                 id="btn-export-json"
                 type="button"
                 onClick={onExportBackup}
-                className="h-10 rounded-xl bg-[#F5F2EB] hover:bg-[#ECE7DD] border border-[#E6DFD3] text-[#3F3C36] text-[13px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
+                className="h-10 rounded-xl bg-[#F3F1F3] hover:bg-[#EAE7EB] border border-[#ECE9EC] text-[#2F2D30] text-[13px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
               >
-                <Download className="w-4 h-4 text-[#698D6F]" />
+                <Download className="w-4 h-4 text-[#D88C9A]" />
                 <span>导出 JSON</span>
               </button>
 
@@ -311,9 +311,9 @@ export function SettingsDrawer({
                 id="btn-import-json"
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="h-10 rounded-xl bg-[#F5F2EB] hover:bg-[#ECE7DD] border border-[#E6DFD3] text-[#3F3C36] text-[13px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
+                className="h-10 rounded-xl bg-[#F3F1F3] hover:bg-[#EAE7EB] border border-[#ECE9EC] text-[#2F2D30] text-[13px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
               >
-                <Upload className="w-4 h-4 text-[#698D6F]" />
+                <Upload className="w-4 h-4 text-[#D88C9A]" />
                 <span>导入 JSON</span>
               </button>
               <input
@@ -328,7 +328,7 @@ export function SettingsDrawer({
             <button
               type="button"
               onClick={onResetDemo}
-              className="w-full h-9 rounded-xl text-[12px] text-[#857E72] hover:bg-[#F3EFE7] inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
+              className="w-full h-9 rounded-xl text-[12px] text-[#8E8891] hover:bg-[#F3F1F3] hover:text-[#524E54] inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>重置为初始 Demo 演示数据</span>

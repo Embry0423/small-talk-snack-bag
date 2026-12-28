@@ -201,7 +201,6 @@ export function ChatDrawer({
     }
   }
 
-  // Manual stop & immediately send
   const handleStopAndSend = () => {
     const finalTranscript = speechRef.current?.stop() ?? draft
     setIsRecording(false)
@@ -213,7 +212,6 @@ export function ChatDrawer({
     }
   }
 
-  // Stop recording but keep text in box for optional quick edits
   const handleStopKeepDraft = () => {
     const finalTranscript = speechRef.current?.stop() ?? draft
     setIsRecording(false)
@@ -239,41 +237,44 @@ export function ChatDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-40 flex items-end justify-center bg-[#2C2925]/30 backdrop-blur-[2px] drawer-backdrop"
+      className="fixed inset-0 z-40 flex items-end justify-center bg-[#2F2D30]/28 backdrop-blur-[2px] drawer-backdrop"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="随便聊 2 句"
     >
       <div
-        className="w-full max-w-[430px] h-[86dvh] bg-[#FAF8F4] rounded-t-[28px] border-t border-[#EAE4D9] shadow-2xl flex flex-col overflow-hidden drawer-sheet"
+        className="w-full max-w-[430px] h-[86dvh] bg-[#F7F6F7] rounded-t-[28px] border-t border-[#ECE9EC] shadow-2xl flex flex-col overflow-hidden drawer-sheet"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Handle */}
         <div className="flex justify-center pt-2.5 pb-1 shrink-0">
-          <div className="w-9 h-1 rounded-full bg-[#DDD6C9]" />
+          <div className="w-9 h-1 rounded-full bg-[#DCD8DD]" />
         </div>
 
         {/* Header */}
-        <div className="px-4 pt-1 pb-3 border-b border-[#EFEAE0] shrink-0">
+        <div className="px-4 pt-1 pb-3 border-b border-[#ECE9EC] shrink-0">
           <div className="flex items-center justify-between gap-2">
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-[16px] font-semibold text-[#2C2925]">随便聊 2 句</h2>
-                <div className="flex items-center gap-1" aria-label={`对话进度 ${Math.min(userTurnCount, TARGET_TURNS)}/${TARGET_TURNS}`}>
+                <h2 className="text-[16px] font-semibold text-[#2F2D30]">随便聊 2 句</h2>
+                <div
+                  className="flex items-center gap-1"
+                  aria-label={`对话进度 ${Math.min(userTurnCount, TARGET_TURNS)}/${TARGET_TURNS}`}
+                >
                   {[0, 1, 2].map((idx) => (
                     <span
                       key={idx}
                       className={`h-1.5 rounded-full transition-all ${
                         idx < userTurnCount
-                          ? 'w-3.5 bg-[#698D6F]'
-                          : 'w-1.5 bg-[#DDD6C9]'
+                          ? 'w-3.5 bg-[#D88C9A]'
+                          : 'w-1.5 bg-[#DCD8DD]'
                       }`}
                     />
                   ))}
                 </div>
               </div>
-              <p className="text-[11.5px] text-[#7D766A] mt-0.5">
+              <p className="text-[11.5px] text-[#8E8891] mt-0.5">
                 允许中英夹杂 · 卡壳直接说中文也能自然接住
               </p>
             </div>
@@ -284,7 +285,7 @@ export function ChatDrawer({
                 onClick={() => void startFreshSession()}
                 aria-label="换一个话题"
                 title="换一个盲盒话题"
-                className="w-8 h-8 rounded-full flex items-center justify-center text-[#7D766A] hover:bg-[#EFEBE3] cursor-pointer transition"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-[#8E8891] hover:bg-[#ECE9EC] hover:text-[#2F2D30] cursor-pointer transition"
               >
                 <RefreshCw className="w-4 h-4" />
               </button>
@@ -293,7 +294,7 @@ export function ChatDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="关闭对话"
-                className="w-8 h-8 rounded-full flex items-center justify-center text-[#7D766A] hover:bg-[#EFEBE3] cursor-pointer transition"
+                className="w-8 h-8 rounded-full flex items-center justify-center text-[#8E8891] hover:bg-[#ECE9EC] hover:text-[#2F2D30] cursor-pointer transition"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -302,12 +303,12 @@ export function ChatDrawer({
 
           {/* Blind-box target peek bar */}
           {targets.length > 0 && (
-            <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-[#F2EFE8] px-3 py-1.5">
-              <div className="text-[11.5px] text-[#666056] truncate">
+            <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-[#F3F1F3] px-3 py-1.5">
+              <div className="text-[11.5px] text-[#524E54] truncate">
                 {showTargets ? (
                   <span>
                     盲盒目标：
-                    <span className="font-en font-semibold text-[#4E7054]">
+                    <span className="font-en font-semibold text-[#A35766]">
                       {targets.map((t) => t.phrase).join(' · ')}
                     </span>
                   </span>
@@ -318,7 +319,7 @@ export function ChatDrawer({
               <button
                 type="button"
                 onClick={() => setShowTargets((v) => !v)}
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#5A7B5F] hover:text-[#3E5F44] shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#A35766] hover:text-[#8B4452] shrink-0 cursor-pointer"
               >
                 {showTargets ? (
                   <>
@@ -346,11 +347,11 @@ export function ChatDrawer({
               return (
                 <div key={msg.id} className="flex items-start gap-2 max-w-[92%] soft-enter">
                   <div className="flex-1 card-surface rounded-2xl rounded-tl-md px-3.5 py-2.5">
-                    <p className="font-en text-[14.5px] leading-relaxed text-[#2C2925]">
+                    <p className="font-en text-[14.5px] leading-relaxed text-[#2F2D30]">
                       {msg.content}
                     </p>
                     {msg.tip && (
-                      <div className="mt-2 pt-2 border-t border-[#F1ECE2] text-[12px] leading-relaxed text-[#4E7054]">
+                      <div className="mt-2 pt-2 border-t border-[#F1EEF1] text-[12px] leading-relaxed text-[#A35766]">
                         {msg.tip}
                       </div>
                     )}
@@ -363,8 +364,8 @@ export function ChatDrawer({
                     title="朗读"
                     className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-1 transition cursor-pointer ${
                       isSpeaking
-                        ? 'bg-[#E8F2E9] text-[#4E7054]'
-                        : 'bg-[#F1EDE5] text-[#7D766A] hover:bg-[#E7E1D5] hover:text-[#2C2925]'
+                        ? 'bg-[#FDF2F4] text-[#C77786]'
+                        : 'bg-[#F3F1F3] text-[#8E8891] hover:bg-[#EAE7EB] hover:text-[#2F2D30]'
                     }`}
                   >
                     <Volume2 className="w-4 h-4" />
@@ -375,7 +376,7 @@ export function ChatDrawer({
 
             return (
               <div key={msg.id} className="flex justify-end soft-enter">
-                <div className="max-w-[84%] rounded-2xl rounded-tr-md bg-[#E6F1E7] border border-[#D4E6D7] px-3.5 py-2.5 text-[14px] leading-relaxed text-[#243427]">
+                <div className="max-w-[84%] rounded-2xl rounded-tr-md bg-[#FDF2F4] border border-[#F3DCE1] px-3.5 py-2.5 text-[14px] leading-relaxed text-[#2F2D30]">
                   {msg.content}
                 </div>
               </div>
@@ -383,39 +384,39 @@ export function ChatDrawer({
           })}
 
           {isThinking && (
-            <div className="flex items-center gap-2 text-[12.5px] text-[#857E72] px-1">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#698D6F]" />
+            <div className="flex items-center gap-2 text-[12.5px] text-[#8E8891] px-1">
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#D88C9A]" />
               <span>对方正在回复...</span>
             </div>
           )}
 
           {errorHint && (
-            <div className="rounded-xl bg-[#FBF4E7] px-3 py-2 text-[12px] text-[#7A5C2E]">
+            <div className="rounded-xl bg-[#F3F1F3] border border-[#ECE9EC] px-3 py-2 text-[12px] text-[#6D5B62]">
               {errorHint}
             </div>
           )}
 
           {completed && (
-            <div className="rounded-2xl bg-[#E8F2E9] border border-[#CBE0CE] p-3.5 soft-enter space-y-2.5">
-              <div className="flex items-center gap-2 text-[#3B5D40] font-semibold text-[14px]">
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <div className="rounded-2xl bg-[#FDF2F4] border border-[#F3DCE1] p-3.5 soft-enter space-y-2.5">
+              <div className="flex items-center gap-2 text-[#A35766] font-semibold text-[14px]">
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#D88C9A]" />
                 <span>今日微输出已完成，日历已自动点亮</span>
               </div>
-              <p className="text-[12.5px] text-[#4E7054] leading-relaxed">
+              <p className="text-[12.5px] text-[#524E54] leading-relaxed">
                 每天轻松说这 2 分钟就够啦，想继续聊也可以，或直接收工回零食袋。
               </p>
               <div className="flex items-center gap-2 pt-0.5">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="flex-1 h-9 rounded-xl bg-[#698D6F] hover:bg-[#5A7D60] text-white text-[13px] font-medium cursor-pointer transition"
+                  className="flex-1 h-9 rounded-xl bg-[#D88C9A] hover:bg-[#C77786] text-white text-[13px] font-medium cursor-pointer transition"
                 >
                   收工回零食袋
                 </button>
                 <button
                   type="button"
                   onClick={() => void startFreshSession()}
-                  className="h-9 px-3.5 rounded-xl bg-white/80 hover:bg-white text-[#4E7054] text-[13px] font-medium border border-[#CDE0D0] cursor-pointer transition"
+                  className="h-9 px-3.5 rounded-xl bg-white hover:bg-[#F7F6F7] text-[#524E54] text-[13px] font-medium border border-[#F3DCE1] cursor-pointer transition"
                 >
                   再抽一轮
                 </button>
@@ -427,24 +428,24 @@ export function ChatDrawer({
         </div>
 
         {/* Bottom Composer with Strict Manual Start / Manual Stop-and-Send Voice Mode */}
-        <div className="px-4 pt-2.5 pb-[max(14px,env(safe-area-inset-bottom))] border-t border-[#EFEAE0] bg-[#FAF8F4] shrink-0">
+        <div className="px-4 pt-2.5 pb-[max(14px,env(safe-area-inset-bottom))] border-t border-[#ECE9EC] bg-[#F7F6F7] shrink-0">
           {isRecording ? (
-            <div className="rounded-2xl bg-[#EDF5EE] border border-[#C6DEC9] p-3 space-y-2.5 soft-enter">
+            <div className="rounded-2xl bg-[#FDF2F4] border border-[#F3DCE1] p-3 space-y-2.5 soft-enter">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#3F6345]">
-                  <span className="w-2 h-2 rounded-full bg-[#698D6F] recording-dot" />
+                <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#A35766]">
+                  <span className="w-2 h-2 rounded-full bg-[#D88C9A] recording-dot" />
                   正在听你说 · 停顿思考不会被截断
                 </span>
-                <span className="text-[11px] text-[#66826A]">
+                <span className="text-[11px] text-[#8E8891]">
                   {voiceLang === 'en-US' ? '英语优先' : '中英混合'}
                 </span>
               </div>
 
-              <div className="min-h-[44px] max-h-[96px] overflow-y-auto rounded-xl bg-white/90 px-3 py-2 text-[13.5px] leading-relaxed text-[#2C2925] border border-[#DCEADF]">
+              <div className="min-h-[44px] max-h-[96px] overflow-y-auto rounded-xl bg-white px-3 py-2 text-[13.5px] leading-relaxed text-[#2F2D30] border border-[#F3DCE1]">
                 {draft ? (
                   draft
                 ) : (
-                  <span className="text-[#9A9387]">慢慢说，卡壳夹中文也可以，说完再点下方结束发送...</span>
+                  <span className="text-[#8E8891]">慢慢说，卡壳夹中文也可以，说完再点下方结束发送...</span>
                 )}
               </div>
 
@@ -452,14 +453,14 @@ export function ChatDrawer({
                 <button
                   type="button"
                   onClick={handleCancelRecording}
-                  className="h-10 px-3 rounded-xl bg-white/80 hover:bg-white text-[#7D766A] text-[12.5px] font-medium border border-[#E2DDD2] cursor-pointer transition"
+                  className="h-10 px-3 rounded-xl bg-white hover:bg-[#F7F6F7] text-[#8E8891] text-[12.5px] font-medium border border-[#ECE9EC] cursor-pointer transition"
                 >
                   取消
                 </button>
                 <button
                   type="button"
                   onClick={handleStopKeepDraft}
-                  className="h-10 px-3 rounded-xl bg-white/80 hover:bg-white text-[#4E7054] text-[12.5px] font-medium border border-[#CDE0D0] cursor-pointer transition"
+                  className="h-10 px-3 rounded-xl bg-white hover:bg-[#F7F6F7] text-[#524E54] text-[12.5px] font-medium border border-[#F3DCE1] cursor-pointer transition"
                 >
                   停下编辑
                 </button>
@@ -467,7 +468,7 @@ export function ChatDrawer({
                   id="btn-chat-voice-stop-send"
                   type="button"
                   onClick={handleStopAndSend}
-                  className="flex-1 h-10 rounded-xl bg-[#698D6F] hover:bg-[#5A7D60] active:scale-[0.98] text-white text-[13.5px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
+                  className="flex-1 h-10 rounded-xl bg-[#D88C9A] hover:bg-[#C77786] active:bg-[#C77786] active:scale-[0.98] text-white text-[13.5px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
                 >
                   <Square className="w-3.5 h-3.5 fill-current" />
                   <span>结束并发送</span>
@@ -477,13 +478,13 @@ export function ChatDrawer({
           ) : (
             <div className="space-y-2">
               <div className="flex items-center justify-between px-0.5">
-                <span className="text-[11px] text-[#9A9387]">
+                <span className="text-[11px] text-[#8E8891]">
                   手动点开始、说完点结束，放心思考不打断
                 </span>
                 <button
                   type="button"
                   onClick={() => setVoiceLang((l) => (l === 'en-US' ? 'zh-CN' : 'en-US'))}
-                  className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#EFEBE3] text-[#666056] hover:bg-[#E5DFD3] cursor-pointer transition"
+                  className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#F3F1F3] text-[#524E54] hover:bg-[#EAE7EB] border border-[#ECE9EC] cursor-pointer transition"
                 >
                   语音识别：{voiceLang === 'en-US' ? 'EN' : '中英'}
                 </button>
@@ -496,9 +497,9 @@ export function ChatDrawer({
                   disabled={isThinking}
                   onClick={handleStartManualVoice}
                   aria-label="开始手动语音输入"
-                  className="h-11 px-3 rounded-2xl bg-[#E8F2E9] hover:bg-[#DCEADF] active:scale-95 text-[#46684B] text-[13px] font-medium inline-flex items-center gap-1.5 border border-[#CFE2D2] shrink-0 cursor-pointer transition disabled:opacity-50"
+                  className="h-11 px-3 rounded-2xl bg-[#FDF2F4] hover:bg-[#F9E6EA] active:scale-95 text-[#A35766] text-[13px] font-medium inline-flex items-center gap-1.5 border border-[#F3DCE1] shrink-0 cursor-pointer transition disabled:opacity-50"
                 >
-                  <Mic className="w-4 h-4" />
+                  <Mic className="w-4 h-4 text-[#D88C9A]" />
                   <span>说话</span>
                 </button>
 
@@ -520,7 +521,7 @@ export function ChatDrawer({
                     }
                   }}
                   placeholder="打字回复，中英夹杂都行"
-                  className="flex-1 h-[44px] max-h-[96px] resize-none rounded-2xl bg-white px-3.5 py-2.5 text-[14px] leading-[22px] text-[#2C2925] placeholder:text-[#A49D91] border border-[#E6E0D5] focus:border-[#9EC0A3] focus:outline-none transition overflow-y-auto"
+                  className="flex-1 h-[44px] max-h-[96px] resize-none rounded-2xl bg-white px-3.5 py-2.5 text-[14px] leading-[22px] text-[#2F2D30] placeholder:text-[#8E8891] border border-[#ECE9EC] focus:border-[#F3DCE1] focus:outline-none transition overflow-y-auto"
                 />
 
                 <button
@@ -529,7 +530,7 @@ export function ChatDrawer({
                   disabled={isThinking || !draft.trim()}
                   onClick={() => void sendMessage(draft)}
                   aria-label="发送消息"
-                  className="w-11 h-11 rounded-2xl bg-[#2C2925] hover:bg-[#3D3933] disabled:bg-[#CFC9BE] text-white flex items-center justify-center shrink-0 active:scale-95 cursor-pointer disabled:cursor-not-allowed transition"
+                  className="w-11 h-11 rounded-2xl bg-[#D88C9A] hover:bg-[#C77786] disabled:bg-[#DDD9DE] text-white flex items-center justify-center shrink-0 active:scale-95 cursor-pointer disabled:cursor-not-allowed transition"
                 >
                   <Send className="w-4 h-4" />
                 </button>

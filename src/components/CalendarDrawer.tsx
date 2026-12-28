@@ -111,28 +111,28 @@ export function CalendarDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-40 flex items-end justify-center bg-[#2C2925]/30 backdrop-blur-[2px] drawer-backdrop"
+      className="fixed inset-0 z-40 flex items-end justify-center bg-[#2F2D30]/28 backdrop-blur-[2px] drawer-backdrop"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="打卡日历"
     >
       <div
-        className="w-full max-w-[430px] max-h-[89dvh] bg-[#FAF8F4] rounded-t-[28px] border-t border-[#EAE4D9] shadow-2xl flex flex-col overflow-hidden drawer-sheet"
+        className="w-full max-w-[430px] max-h-[89dvh] bg-[#F7F6F7] rounded-t-[28px] border-t border-[#ECE9EC] shadow-2xl flex flex-col overflow-hidden drawer-sheet"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drag pill */}
         <div className="flex justify-center pt-2.5 pb-1 shrink-0">
-          <div className="w-9 h-1 rounded-full bg-[#DDD6C9]" />
+          <div className="w-9 h-1 rounded-full bg-[#DCD8DD]" />
         </div>
 
         {/* Header */}
-        <div className="px-5 pt-1 pb-3 flex items-center justify-between border-b border-[#EFEAE0] shrink-0">
+        <div className="px-5 pt-1 pb-3 flex items-center justify-between border-b border-[#ECE9EC] shrink-0">
           <div>
-            <h2 className="text-[16.5px] font-semibold text-[#2C2925]">打卡日历</h2>
-            <p className="text-[12px] text-[#7D766A] mt-0.5">
-              本月已点亮 <span className="font-en font-semibold text-[#4E7054]">{monthCheckedCount}</span> 天 · 历史累计{' '}
-              <span className="font-en font-semibold text-[#4E7054]">{totalCheckedCount}</span> 天
+            <h2 className="text-[16.5px] font-semibold text-[#2F2D30]">打卡日历</h2>
+            <p className="text-[12px] text-[#8E8891] mt-0.5">
+              本月已点亮 <span className="font-en font-semibold text-[#C77786]">{monthCheckedCount}</span> 天 · 历史累计{' '}
+              <span className="font-en font-semibold text-[#C77786]">{totalCheckedCount}</span> 天
             </p>
           </div>
           <button
@@ -140,7 +140,7 @@ export function CalendarDrawer({
             type="button"
             onClick={onClose}
             aria-label="关闭打卡日历"
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[#7D766A] hover:bg-[#EFEBE3] cursor-pointer transition"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-[#8E8891] hover:bg-[#ECE9EC] hover:text-[#2F2D30] cursor-pointer transition"
           >
             <X className="w-4 h-4" />
           </button>
@@ -156,20 +156,20 @@ export function CalendarDrawer({
                 type="button"
                 onClick={goPrevMonth}
                 aria-label="上一个月"
-                className="w-8 h-8 rounded-xl flex items-center justify-center text-[#6C665C] hover:bg-[#F3EFE7] active:scale-95 cursor-pointer transition"
+                className="w-8 h-8 rounded-xl flex items-center justify-center text-[#524E54] hover:bg-[#F3F1F3] active:scale-95 cursor-pointer transition"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
 
               <div className="flex items-center gap-2">
-                <span className="text-[15px] font-semibold text-[#2C2925]">
+                <span className="text-[15px] font-semibold text-[#2F2D30]">
                   {formatMonthTitle(viewYear, viewMonth)}
                 </span>
                 {!isViewingCurrentMonth && (
                   <button
                     type="button"
                     onClick={goToday}
-                    className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#E8F2E9] text-[#4E7054] hover:bg-[#DCEADF] cursor-pointer transition"
+                    className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#FDF2F4] text-[#A35766] border border-[#F3DCE1] hover:bg-[#F9E6EA] cursor-pointer transition"
                   >
                     回本月
                   </button>
@@ -181,7 +181,7 @@ export function CalendarDrawer({
                 type="button"
                 onClick={goNextMonth}
                 aria-label="下一个月"
-                className="w-8 h-8 rounded-xl flex items-center justify-center text-[#6C665C] hover:bg-[#F3EFE7] active:scale-95 cursor-pointer transition"
+                className="w-8 h-8 rounded-xl flex items-center justify-center text-[#524E54] hover:bg-[#F3F1F3] active:scale-95 cursor-pointer transition"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -192,7 +192,7 @@ export function CalendarDrawer({
               {WEEKDAYS.map((day) => (
                 <div
                   key={day}
-                  className="text-center text-[11.5px] font-medium text-[#9A9387] py-1"
+                  className="text-center text-[11.5px] font-medium text-[#8E8891] py-1"
                 >
                   {day}
                 </div>
@@ -218,24 +218,24 @@ export function CalendarDrawer({
                     onClick={() => setSelectedDate(cell.dateKey!)}
                     className={`relative h-10 rounded-xl flex flex-col items-center justify-center transition cursor-pointer ${
                       checked
-                        ? 'bg-[#E5F0E6] text-[#3B5D40] font-semibold'
+                        ? 'bg-[#FDF2F4] text-[#A35766] font-semibold'
                         : future
-                          ? 'text-[#C2BBB0] hover:bg-[#F6F3EC]'
-                          : 'text-[#4E4A43] hover:bg-[#F3EFE7]'
+                          ? 'text-[#C5C0C7] hover:bg-[#F7F6F7]'
+                          : 'text-[#524E54] hover:bg-[#F3F1F3]'
                     } ${
                       isSelected
-                        ? 'ring-2 ring-[#698D6F] ring-offset-1 ring-offset-white'
+                        ? 'ring-2 ring-[#D88C9A] ring-offset-1 ring-offset-white'
                         : isToday
-                          ? 'ring-1 ring-[#BBD2BE]'
+                          ? 'ring-1 ring-[#F3DCE1]'
                           : ''
                     }`}
                   >
                     <span className="font-en text-[13px] leading-none">{cell.day}</span>
                     <span className="h-1.5 mt-1 flex items-center justify-center">
                       {checked ? (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#698D6F]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#D88C9A]" />
                       ) : isToday ? (
-                        <span className="text-[8px] leading-none text-[#698D6F] font-medium">今</span>
+                        <span className="text-[8px] leading-none text-[#C77786] font-medium">今</span>
                       ) : null}
                     </span>
                   </button>
@@ -248,11 +248,11 @@ export function CalendarDrawer({
           <div className="card-surface rounded-2xl p-3.5 soft-enter">
             <div className="flex items-center justify-between gap-2 mb-2.5">
               <div className="flex items-center gap-2">
-                <span className="text-[14px] font-semibold text-[#2C2925]">
+                <span className="text-[14px] font-semibold text-[#2F2D30]">
                   {formatFullChineseDate(selectedDate)}
                 </span>
                 {selectedDate === todayKey && (
-                  <span className="text-[11px] px-1.5 py-0.5 rounded-md bg-[#F2EFE8] text-[#6C665C]">
+                  <span className="text-[11px] px-1.5 py-0.5 rounded-md bg-[#F3F1F3] text-[#8E8891]">
                     今天
                   </span>
                 )}
@@ -263,7 +263,7 @@ export function CalendarDrawer({
                   {selectedCheckIn.methods.map((method) => (
                     <span
                       key={method}
-                      className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#E8F2E9] text-[#4E7054]"
+                      className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#FDF2F4] text-[#A35766] border border-[#F3DCE1]"
                     >
                       {CHECK_IN_METHOD_LABELS[method]}
                     </span>
@@ -278,17 +278,17 @@ export function CalendarDrawer({
                   {selectedDayCards.map((card) => (
                     <div
                       key={card.id}
-                      className="rounded-xl bg-[#FAF8F4] border border-[#EFEAE0] p-3"
+                      className="rounded-xl bg-[#F7F6F7] border border-[#ECE9EC] p-3"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0 flex-1">
-                          <div className="font-en text-[14.5px] font-semibold text-[#2C2925]">
+                          <div className="font-en text-[14.5px] font-semibold text-[#2F2D30]">
                             {card.phrase}
                           </div>
-                          <p className="font-en text-[12.5px] text-[#5B564D] mt-1 leading-relaxed">
+                          <p className="font-en text-[12.5px] text-[#524E54] mt-1 leading-relaxed">
                             {card.example}
                           </p>
-                          <p className="text-[11.5px] text-[#857E72] mt-1">{card.scenario}</p>
+                          <p className="text-[11.5px] text-[#8E8891] mt-1">{card.scenario}</p>
                         </div>
                         <button
                           type="button"
@@ -296,8 +296,8 @@ export function CalendarDrawer({
                           aria-label={`朗读 ${card.phrase}`}
                           className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 cursor-pointer transition ${
                             speakingId === card.id
-                              ? 'bg-[#E8F2E9] text-[#4E7054]'
-                              : 'text-[#857E72] hover:bg-[#EFEBE3]'
+                              ? 'bg-[#FDF2F4] text-[#C77786]'
+                              : 'text-[#8E8891] hover:bg-[#ECE9EC]'
                           }`}
                         >
                           <Volume2 className="w-3.5 h-3.5" />
@@ -307,8 +307,8 @@ export function CalendarDrawer({
                   ))}
                 </div>
               ) : (
-                <div className="rounded-xl bg-[#F4F8F4] border border-[#E2EEE3] px-3.5 py-3 flex items-center gap-2.5 text-[12.5px] text-[#4E7054]">
-                  <Sparkles className="w-4 h-4 shrink-0" />
+                <div className="rounded-xl bg-[#FDF2F4] border border-[#F3DCE1] px-3.5 py-3 flex items-center gap-2.5 text-[12.5px] text-[#A35766]">
+                  <Sparkles className="w-4 h-4 shrink-0 text-[#D88C9A]" />
                   <span>
                     {selectedCheckIn.isBackfill
                       ? '已轻松补打保底卡，保持语感比完美更重要。'
@@ -317,36 +317,36 @@ export function CalendarDrawer({
                 </div>
               )
             ) : isPastDate(selectedDate) ? (
-              <div className="rounded-xl bg-[#F7F4EE] px-3.5 py-3 space-y-2.5">
-                <p className="text-[12.5px] text-[#6C665C] leading-relaxed">
+              <div className="rounded-xl bg-[#F3F1F3] px-3.5 py-3 space-y-2.5">
+                <p className="text-[12.5px] text-[#524E54] leading-relaxed">
                   那天没来得及打开也没关系，如果听过英文歌、刷到过短视频或心里默念过，随时可以补一个无压力保底卡。
                 </p>
                 <button
                   id="btn-backfill-checkin"
                   type="button"
                   onClick={() => onBackfillDate(selectedDate)}
-                  className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#698D6F] hover:bg-[#5A7D60] active:scale-[0.98] text-white text-[12.5px] font-medium transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#D88C9A] hover:bg-[#C77786] active:bg-[#C77786] active:scale-[0.98] text-white text-[12.5px] font-medium transition cursor-pointer"
                 >
                   <Music className="w-3.5 h-3.5" />
                   <span>补打一个保底卡</span>
                 </button>
               </div>
             ) : selectedDate === todayKey ? (
-              <div className="rounded-xl bg-[#F7F4EE] px-3.5 py-3 space-y-2.5">
-                <p className="text-[12.5px] text-[#6C665C] leading-relaxed">
+              <div className="rounded-xl bg-[#F3F1F3] px-3.5 py-3 space-y-2.5">
+                <p className="text-[12.5px] text-[#524E54] leading-relaxed">
                   今天投喂 1 个表达、随便聊 2 句，或直接点下面听歌保底，都会自动点亮今天哦。
                 </p>
                 <button
                   type="button"
                   onClick={() => onBackfillDate(selectedDate)}
-                  className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#698D6F] hover:bg-[#5A7D60] active:scale-[0.98] text-white text-[12.5px] font-medium transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#D88C9A] hover:bg-[#C77786] active:bg-[#C77786] active:scale-[0.98] text-white text-[12.5px] font-medium transition cursor-pointer"
                 >
                   <Music className="w-3.5 h-3.5" />
                   <span>先点亮今日保底卡</span>
                 </button>
               </div>
             ) : (
-              <p className="text-[12.5px] text-[#9A9387] py-1">
+              <p className="text-[12.5px] text-[#8E8891] py-1">
                 未来的日子慢慢来，到那天再随手装颗表达进袋子吧。
               </p>
             )}
@@ -354,10 +354,10 @@ export function CalendarDrawer({
         </div>
 
         {/* Footer: Native Calendar .ics Export */}
-        <div className="px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] border-t border-[#EFEAE0] bg-[#FAF8F4] shrink-0 space-y-2">
-          <div className="flex items-center justify-between text-[12px] text-[#7D766A] px-0.5">
+        <div className="px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] border-t border-[#ECE9EC] bg-[#F7F6F7] shrink-0 space-y-2">
+          <div className="flex items-center justify-between text-[12px] text-[#8E8891] px-0.5">
             <span className="inline-flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5 text-[#698D6F]" />
+              <Clock className="w-3.5 h-3.5 text-[#D88C9A]" />
               每日 5 分钟温柔提醒时间
             </span>
             <input
@@ -365,7 +365,7 @@ export function CalendarDrawer({
               aria-label="每日提醒时间"
               value={reminderTime}
               onChange={(e) => onChangeReminderTime(e.target.value || '21:00')}
-              className="font-en text-[12.5px] font-medium text-[#2C2925] bg-[#F1EDE5] border border-[#E5DEC9] rounded-lg px-2 py-0.5 focus:outline-none focus:border-[#698D6F]"
+              className="font-en text-[12.5px] font-medium text-[#2F2D30] bg-[#FFFFFF] border border-[#ECE9EC] rounded-lg px-2 py-0.5 focus:outline-none focus:border-[#D88C9A]"
             />
           </div>
 
@@ -373,7 +373,7 @@ export function CalendarDrawer({
             id="btn-download-ics"
             type="button"
             onClick={handleDownloadIcs}
-            className="w-full h-11 rounded-2xl bg-[#2C2925] hover:bg-[#3D3933] active:scale-[0.99] text-white text-[13.5px] font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer"
+            className="w-full h-11 rounded-2xl bg-[#2F2D30] hover:bg-[#413E43] active:scale-[0.99] text-white text-[13.5px] font-medium inline-flex items-center justify-center gap-2 transition cursor-pointer"
           >
             <CalendarPlus className="w-4 h-4 shrink-0" />
             <span>添加每日提醒到手机日历</span>

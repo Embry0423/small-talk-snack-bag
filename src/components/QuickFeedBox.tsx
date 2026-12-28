@@ -33,7 +33,7 @@ export function QuickFeedBox({ onFeed, onNotify }: QuickFeedBoxProps) {
 
   const handleToggleVoice = () => {
     if (!speechSupported) {
-      onNotify('当前浏览器暂不支持语音转文字，可以直接打字输入')
+      onNotify('当前浏览器暂不支持语音转文字，可以直接打字输入哦')
       return
     }
     if (isListening) {
@@ -43,7 +43,6 @@ export function QuickFeedBox({ onFeed, onNotify }: QuickFeedBoxProps) {
       return
     }
     setErrorHint(null)
-    // zh-CN in Web Speech API recognizes mixed Chinese + English words naturally
     const started = speechRef.current?.start('zh-CN', text)
     if (started) {
       setIsListening(true)
@@ -80,12 +79,12 @@ export function QuickFeedBox({ onFeed, onNotify }: QuickFeedBoxProps) {
     <section className="px-4 pb-3" aria-label="极速投喂框">
       <div className="card-surface rounded-2xl p-3.5">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-[12.5px] font-medium text-[#5A554C]">
+          <span className="text-[12.5px] font-medium text-[#524E54]">
             极速投喂 · 10 秒攒一个表达
           </span>
           {isListening && (
-            <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[#4E7054]">
-              <span className="w-2 h-2 rounded-full bg-[#698D6F] recording-dot" />
+            <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[#A35766]">
+              <span className="w-2 h-2 rounded-full bg-[#D88C9A] recording-dot" />
               正在收音，说完再点停止
             </span>
           )}
@@ -107,11 +106,11 @@ export function QuickFeedBox({ onFeed, onNotify }: QuickFeedBoxProps) {
             }
           }}
           placeholder="刷视频或听歌时随手记一句，如：刚听到 hit the spot 形容食物特别合胃口"
-          className="w-full resize-none rounded-xl bg-[#F7F4EE] px-3 py-2.5 text-[14px] leading-relaxed text-[#2C2925] placeholder:text-[#A49D91] border border-transparent focus:border-[#BBD2BE] focus:bg-[#FCFBF8] focus:outline-none transition"
+          className="w-full resize-none rounded-xl bg-[#F3F1F3] px-3 py-2.5 text-[14px] leading-relaxed text-[#2F2D30] placeholder:text-[#8E8891] border border-transparent focus:border-[#F3DCE1] focus:bg-white focus:outline-none transition"
         />
 
         {errorHint && (
-          <p className="mt-2 text-[12px] text-[#7A5C2E] bg-[#FBF4E7] px-2.5 py-1.5 rounded-lg">
+          <p className="mt-2 text-[12px] text-[#6D5B62] bg-[#F6F3F5] border border-[#ECE9EC] px-2.5 py-1.5 rounded-lg">
             {errorHint}
           </p>
         )}
@@ -124,18 +123,18 @@ export function QuickFeedBox({ onFeed, onNotify }: QuickFeedBoxProps) {
             onClick={handleToggleVoice}
             className={`inline-flex items-center gap-1.5 h-9 px-3 rounded-xl text-[13px] font-medium transition active:scale-[0.98] cursor-pointer border ${
               isListening
-                ? 'bg-[#E8F2E9] border-[#B6D3BA] text-[#44674A]'
-                : 'bg-[#F5F2EB] hover:bg-[#EDE8DF] border-[#E7E1D5] text-[#666056]'
+                ? 'bg-[#FDF2F4] border-[#F3DCE1] text-[#A35766]'
+                : 'bg-[#F3F1F3] hover:bg-[#EAE7EB] border-[#ECE9EC] text-[#524E54]'
             }`}
           >
             {isListening ? (
               <>
-                <Square className="w-3.5 h-3.5 fill-current" />
+                <Square className="w-3.5 h-3.5 fill-current text-[#D88C9A]" />
                 <span>停止语音</span>
               </>
             ) : (
               <>
-                <Mic className="w-3.5 h-3.5" strokeWidth={2} />
+                <Mic className="w-3.5 h-3.5 text-[#D88C9A]" strokeWidth={2} />
                 <span>语音输入</span>
               </>
             )}
@@ -146,7 +145,7 @@ export function QuickFeedBox({ onFeed, onNotify }: QuickFeedBoxProps) {
             type="button"
             disabled={isSubmitting || (!text.trim() && !isListening)}
             onClick={() => void handleSubmit()}
-            className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-xl bg-[#2C2925] hover:bg-[#3D3933] disabled:bg-[#CFC9BE] disabled:text-[#F8F6F1] text-white text-[13px] font-medium transition active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-1.5 h-9 px-4 rounded-xl bg-[#D88C9A] hover:bg-[#C77786] active:bg-[#C77786] disabled:bg-[#DDD9DE] disabled:text-[#F7F6F7] text-white text-[13px] font-medium transition active:scale-[0.98] cursor-pointer disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
               <>
